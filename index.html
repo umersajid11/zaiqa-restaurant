@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zaiqa Restaurant — Muzaffarabad | Desi, BBQ &amp; Biryani</title>
+<meta name="description" content="Zaiqa Restaurant in Muzaffarabad — charcoal BBQ, fragrant biryani, fresh tandoor breads and family dining in an elegant setting. Reserve your table today.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f0c09; --bg2:#17120d; --card:#1d1710; --card2:#241b12;
+  --amber:#d9a441; --amber2:#eec26a; --amber-dark:#b9822c;
+  --text:#f5efe4; --muted:#c9bda6; --line:rgba(217,164,65,.22);
+  --radius:18px; --shadow:0 24px 60px rgba(0,0,0,.45);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;line-height:1.15}
+.wrap{width:min(1180px,92%);margin:0 auto}
+.section{padding:96px 0}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;font-size:.74rem;font-weight:700;color:var(--amber);margin-bottom:14px}
+.section-head{max-width:680px;margin:0 auto 52px;text-align:center}
+.section-head h2{font-size:clamp(2rem,4.5vw,3rem);font-weight:700;margin-bottom:14px}
+.section-head p{color:var(--muted)}
+.divider{width:72px;height:3px;background:linear-gradient(90deg,transparent,var(--amber),transparent);margin:18px auto 0;border-radius:99px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 28px;border-radius:99px;font-weight:600;font-size:.95rem;border:1px solid transparent;cursor:pointer;transition:.25s}
+.btn-amber{background:linear-gradient(135deg,var(--amber2),var(--amber-dark));color:#1c1305;box-shadow:0 12px 30px rgba(217,164,65,.32)}
+.btn-amber:hover{transform:translateY(-2px);box-shadow:0 18px 38px rgba(217,164,65,.42)}
+.btn-ghost{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.35);color:#fff;backdrop-filter:blur(6px)}
+.btn-ghost:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
+/* Nav */
+header{position:fixed;inset:0 0 auto 0;z-index:100;background:rgba(15,12,9,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;height:74px}
+.logo{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:800;letter-spacing:.02em}
+.logo span{color:var(--amber)}
+.logo small{display:block;font-family:'Inter',sans-serif;font-size:.58rem;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);margin-top:-4px}
+.nav-links{display:flex;gap:34px;list-style:none}
+.nav-links a{font-size:.93rem;font-weight:500;color:var(--muted);position:relative;padding:6px 0;transition:.2s}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--amber);transition:.25s}
+.nav-links a:hover{color:#fff}
+.nav-links a:hover::after{width:100%}
+.nav-cta{padding:11px 22px;font-size:.88rem}
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:10px;width:44px;height:44px;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.burger i{display:block;width:20px;height:2px;background:var(--amber2);border-radius:2px;transition:.25s}
+.burger.open i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open i:nth-child(2){opacity:0}
+.burger.open i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+/* Hero */
+.hero{min-height:100svh;display:flex;align-items:center;position:relative;padding:140px 0 90px;background:url('images/hero.webp') center/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(10,7,4,.92) 0%,rgba(10,7,4,.72) 46%,rgba(10,7,4,.28) 100%),linear-gradient(to top,var(--bg),transparent 34%)}
+.hero-inner{position:relative;max-width:720px}
+.hero-badge{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:rgba(217,164,65,.12);color:var(--amber2);padding:8px 16px;border-radius:99px;font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:24px}
+.hero h1{font-size:clamp(2.7rem,7vw,4.9rem);font-weight:800;margin-bottom:20px}
+.hero h1 em{color:var(--amber2);font-style:italic}
+.hero p{font-size:1.12rem;color:#e7dcc6;max-width:560px;margin-bottom:34px}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:44px}
+.hero-points{display:flex;gap:34px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+.hero-points b{color:#fff;display:block;font-size:1.05rem}
+.stars{color:var(--amber2);letter-spacing:2px}
+/* About */
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+.about-copy h2{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:18px}
+.about-copy p{color:var(--muted);margin-bottom:16px}
+.about-copy .sig{font-family:'Playfair Display',serif;font-style:italic;font-size:1.25rem;color:var(--amber2);margin-top:22px}
+.about-photo{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);position:relative}
+.about-photo img{height:520px;width:100%;object-fit:cover;object-position:72% center}
+.about-photo figcaption{position:absolute;left:18px;bottom:18px;background:rgba(15,12,9,.86);border:1px solid var(--line);border-radius:14px;padding:14px 18px;backdrop-filter:blur(8px)}
+.about-photo figcaption b{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--amber2)}
+.about-photo figcaption span{display:block;font-size:.82rem;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:64px}
+.stat{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:30px 18px;text-align:center;transition:.25s}
+.stat:hover{transform:translateY(-4px);border-color:rgba(217,164,65,.55)}
+.stat b{font-family:'Playfair Display',serif;font-size:2.3rem;color:var(--amber2);display:block}
+.stat span{color:var(--muted);font-size:.88rem}
+/* Menu */
+.menu-sec{background:radial-gradient(900px 420px at 50% -80px,rgba(217,164,65,.14),transparent 65%),var(--bg2)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:44px}
+.tab{background:transparent;border:1px solid var(--line);color:var(--muted);padding:11px 22px;border-radius:99px;font:600 .9rem 'Inter',sans-serif;cursor:pointer;transition:.22s}
+.tab:hover{color:#fff;border-color:var(--amber)}
+.tab.active{background:linear-gradient(135deg,var(--amber2),var(--amber-dark));color:#1c1305;border-color:transparent;box-shadow:0 10px 26px rgba(217,164,65,.3)}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 44px}
+.menu-panel{display:none}
+.menu-panel.active{display:grid;animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.dish{display:flex;justify-content:space-between;gap:18px;padding:19px 20px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);border-radius:14px;transition:.22s}
+.dish:hover{border-color:var(--line);background:rgba(217,164,65,.06);transform:translateX(4px)}
+.dish h3{font-size:1.13rem;margin-bottom:4px}
+.dish p{color:var(--muted);font-size:.89rem;line-height:1.55}
+.dish .price{font-family:'Playfair Display',serif;font-size:1.18rem;font-weight:700;color:var(--amber2);white-space:nowrap;padding-top:2px}
+.tag{display:inline-block;font-family:'Inter',sans-serif;font-size:.64rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#1c1305;background:var(--amber2);border-radius:99px;padding:2px 9px;margin-left:8px;vertical-align:middle}
+.tag.spicy{background:#c8502e;color:#fff}
+.menu-note{text-align:center;color:var(--muted);font-size:.9rem;margin-top:36px}
+/* Specials */
+.specials{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.special{background:linear-gradient(170deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.3s;box-shadow:0 14px 36px rgba(0,0,0,.32)}
+.special:hover{transform:translateY(-8px);border-color:rgba(217,164,65,.6);box-shadow:var(--shadow)}
+.special-art{height:190px;position:relative;display:flex;align-items:flex-end;padding:18px}
+.special-art.a{background:linear-gradient(150deg,rgba(20,10,2,.15),rgba(20,10,2,.78)),url('images/hero.webp') 30% 62%/cover}
+.special-art.b{background:linear-gradient(150deg,rgba(20,10,2,.1),rgba(20,10,2,.8)),url('images/hero.webp') 68% 40%/cover}
+.special-art.c{background:linear-gradient(150deg,rgba(20,10,2,.1),rgba(20,10,2,.8)),url('images/hero.webp') 50% 85%/cover}
+.badge{background:linear-gradient(135deg,var(--amber2),var(--amber-dark));color:#1c1305;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:6px 13px;border-radius:99px}
+.special-body{padding:26px}
+.special-body h3{font-size:1.45rem;margin-bottom:9px}
+.special-body p{color:var(--muted);font-size:.93rem;margin-bottom:20px}
+.special-foot{display:flex;align-items:center;justify-content:space-between}
+.special-foot .price{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--amber2)}
+.special-foot .price s{font-size:1rem;color:var(--muted);margin-right:8px}
+.special-foot a{font-weight:600;font-size:.9rem;color:var(--amber2)}
+.special-foot a:hover{text-decoration:underline}
+/* Gallery */
+.gallery-sec{background:var(--bg2)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tile{height:250px;border-radius:var(--radius);overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.07);cursor:pointer}
+.tile .art{position:absolute;inset:0;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.tile:hover .art{transform:scale(1.1)}
+.tile .cap{position:absolute;inset:auto 0 0 0;padding:44px 20px 18px;background:linear-gradient(to top,rgba(8,5,2,.92),transparent)}
+.tile .cap h3{font-size:1.22rem}
+.tile .cap span{color:var(--amber2);font-size:.82rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.g1{background:linear-gradient(145deg,#7a3c10,#c47a24 55%,#5c2a08)}
+.g2{background:linear-gradient(150deg,rgba(15,8,2,.25),rgba(15,8,2,.72)),url('images/hero.webp') 22% 70%/cover}
+.g3{background:linear-gradient(145deg,#3d2b12,#8a6420 55%,#2a1c09)}
+.g4{background:linear-gradient(150deg,rgba(15,8,2,.2),rgba(15,8,2,.7)),url('images/hero.webp') 82% 55%/cover}
+.g5{background:linear-gradient(145deg,#5e1f12,#a34a24 55%,#3c1409)}
+.g6{background:linear-gradient(145deg,#24351f,#5c7434 55%,#16220f)}
+/* Reviews */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.review{background:linear-gradient(170deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:32px 28px;transition:.28s}
+.review:hover{transform:translateY(-6px);border-color:rgba(217,164,65,.55)}
+.review .stars{font-size:1.05rem;margin-bottom:16px}
+.review p{color:#e9dfca;font-size:.97rem;margin-bottom:24px}
+.reviewer{display:flex;align-items:center;gap:14px}
+.avatar{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-family:'Playfair Display',serif;font-weight:700;font-size:1.1rem;color:#1c1305;background:linear-gradient(135deg,var(--amber2),var(--amber-dark));flex:none}
+.reviewer b{display:block}
+.reviewer span{color:var(--muted);font-size:.83rem}
+/* Reserve + contact */
+.reserve-sec{background:radial-gradient(900px 460px at 85% 0,rgba(217,164,65,.13),transparent 60%),var(--bg2)}
+.reserve-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:34px;align-items:start}
+.form-card{background:linear-gradient(170deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:38px;box-shadow:var(--shadow)}
+.form-card h3{font-size:1.7rem;margin-bottom:6px}
+.form-card>p{color:var(--muted);font-size:.93rem;margin-bottom:26px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:.83rem;font-weight:600;letter-spacing:.04em;margin-bottom:7px;color:#e9dfca}
+.field label i{color:var(--amber2);font-style:normal}
+.field input,.field select{width:100%;background:#120d08;border:1px solid rgba(255,255,255,.14);border-radius:11px;color:var(--text);padding:13px 15px;font:400 .95rem 'Inter',sans-serif;transition:.2s;color-scheme:dark}
+.field input:focus,.field select:focus{outline:none;border-color:var(--amber);box-shadow:0 0 0 3px rgba(217,164,65,.2)}
+.field .err{display:none;color:#ff9d7a;font-size:.8rem;margin-top:6px}
+.field.invalid input,.field.invalid select{border-color:#c8502e}
+.field.invalid .err{display:block}
+.form-card .btn{width:100%;justify-content:center;margin-top:6px}
+.confirm{display:none;margin-top:22px;background:rgba(92,140,60,.14);border:1px solid rgba(140,190,95,.5);border-radius:14px;padding:22px}
+.confirm.show{display:block;animation:fade .45s ease}
+.confirm h4{font-family:'Playfair Display',serif;font-size:1.3rem;color:#bfe39a;margin-bottom:10px}
+.confirm p{font-size:.93rem;color:#e4ecd8;margin-bottom:6px}
+.confirm .ref{font-weight:700;color:#fff;letter-spacing:.05em}
+.info-card{background:linear-gradient(170deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:34px;margin-bottom:24px}
+.info-card h3{font-size:1.45rem;margin-bottom:18px}
+.hours{list-style:none}
+.hours li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.1);color:var(--muted);font-size:.94rem}
+.hours li:last-child{border-bottom:none}
+.hours li b{color:var(--text);font-weight:600}
+.hours li.today{color:var(--amber2)}
+.hours li.today b{color:var(--amber2)}
+.contact-list{list-style:none;display:grid;gap:16px}
+.contact-list li{display:flex;gap:14px;color:var(--muted);font-size:.95rem}
+.contact-list .ic{width:42px;height:42px;flex:none;border-radius:12px;display:grid;place-items:center;background:rgba(217,164,65,.13);border:1px solid var(--line);color:var(--amber2)}
+.contact-list b{color:var(--text);display:block;font-size:.92rem}
+.contact-list a:hover{color:var(--amber2)}
+/* Footer */
+footer{border-top:1px solid var(--line);background:#0b0805;padding:64px 0 0}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:40px;padding-bottom:46px}
+.foot-grid p{color:var(--muted);font-size:.92rem;margin-top:14px;max-width:300px}
+.foot-grid h4{font-family:'Playfair Display',serif;font-size:1.15rem;margin-bottom:16px;color:var(--amber2)}
+.foot-grid ul{list-style:none;display:grid;gap:10px}
+.foot-grid ul a,.foot-grid li{color:var(--muted);font-size:.92rem;transition:.2s}
+.foot-grid ul a:hover{color:var(--amber2);padding-left:4px}
+.foot-bar{border-top:1px solid rgba(255,255,255,.07);padding:22px 0;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#9a8c72;font-size:.85rem}
+.foot-bar a{color:var(--amber2);font-weight:600}
+.foot-bar a:hover{text-decoration:underline}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:960px){
+  .about-grid,.reserve-grid{grid-template-columns:1fr}
+  .specials,.reviews{grid-template-columns:1fr 1fr}
+  .gallery{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .about-photo img{height:380px}
+}
+@media(max-width:760px){
+  .section{padding:70px 0}
+  .nav-links{position:absolute;top:74px;left:0;right:0;flex-direction:column;gap:0;background:rgba(13,10,7,.98);border-bottom:1px solid var(--line);padding:10px 5% 18px;display:none}
+  .nav-links.open{display:flex}
+  .nav-links a{display:block;padding:13px 2px;border-bottom:1px solid rgba(255,255,255,.06)}
+  .nav-cta{display:none}
+  .burger{display:flex}
+  .menu-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .form-card{padding:28px 22px}
+  .hero{padding-top:120px}
+}
+@media(max-width:560px){
+  .specials,.reviews,.gallery,.foot-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .hero-btns .btn{width:100%;justify-content:center}
+  .tile{height:220px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#home">Zaiqa<span>.</span><small>Restaurant · Muzaffarabad</small></a>
+    <nav aria-label="Main">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-amber nav-cta" href="#reserve">Reserve a Table</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="wrap hero-inner">
+    <div class="hero-badge"><span class="stars">★★★★★</span> Rated 4.9 by our guests</div>
+    <h1>Where Every Meal Tells a <em>Delicious</em> Story</h1>
+    <p>Charcoal-kissed BBQ, fragrant dum biryani and breads pulled fresh from the tandoor — served with warmth in the heart of Muzaffarabad, where the Neelum and Jhelum meet.</p>
+    <div class="hero-btns">
+      <a class="btn btn-amber" href="#reserve">Reserve a Table</a>
+      <a class="btn btn-ghost" href="#menu">View Menu</a>
+    </div>
+    <div class="hero-points">
+      <div><b>Open Daily</b>12:00 PM – 11:00 PM</div>
+      <div><b>Family Hall</b>Seating for 120 guests</div>
+      <div><b>Free Parking</b>Right at the door</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-copy reveal">
+        <p class="eyebrow">Our Story</p>
+        <h2>A Family Kitchen That Grew Into Muzaffarabad's Favourite Table</h2>
+        <p>Zaiqa began in 2011 as a small family kitchen with one tandoor, six tables and a simple promise: cook the way we cook at home, and never serve a guest anything we would not serve our own children.</p>
+        <p>Fourteen years on, that promise still runs the kitchen. Spices are ground in-house every morning, kebabs are marinated overnight, and our biryani is layered and sealed on dum the slow way — because shortcuts can be tasted. Whether you are celebrating with family or stopping in after a long drive through the valley, there is a warm table waiting for you.</p>
+        <p class="sig">— The Zaiqa Family</p>
+      </div>
+      <figure class="about-photo reveal">
+        <img src="images/hero.webp" alt="Warm dining hall at Zaiqa Restaurant with dishes served on the table">
+        <figcaption><b>Since 2011</b><span>Family owned &amp; run, Muzaffarabad</span></figcaption>
+      </figure>
+    </div>
+    <div class="stats">
+      <div class="stat reveal"><b><span class="count" data-to="14">0</span>+</b><span>Years of Serving</span></div>
+      <div class="stat reveal"><b><span class="count" data-to="85">0</span>+</b><span>Dishes on the Menu</span></div>
+      <div class="stat reveal"><b><span class="count" data-to="250">0</span>k+</b><span>Happy Guests</span></div>
+      <div class="stat reveal"><b>4.9<span style="font-size:1.3rem"> ★</span></b><span>Average Guest Rating</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section menu-sec" id="menu">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Our Menu</p>
+      <h2>Crafted With Fire, Spice &amp; Patience</h2>
+      <p>From smoky starters to slow-cooked biryani, every dish is prepared fresh to order. Prices include all taxes.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Menu categories">
+      <button class="tab active" data-tab="starters" role="tab" aria-selected="true">Starters</button>
+      <button class="tab" data-tab="bbq" role="tab" aria-selected="false">BBQ &amp; Grill</button>
+      <button class="tab" data-tab="biryani" role="tab" aria-selected="false">Biryani &amp; Rice</button>
+      <button class="tab" data-tab="breads" role="tab" aria-selected="false">Breads</button>
+      <button class="tab" data-tab="desserts" role="tab" aria-selected="false">Desserts &amp; Drinks</button>
+    </div>
+
+    <div class="menu-grid menu-panel active" id="panel-starters">
+      <div class="dish"><div><h3>Crispy Chicken Pakora<span class="tag">Popular</span></h3><p>Golden gram-flour fritters with green chillies, served with mint chutney.</p></div><div class="price">Rs 450</div></div>
+      <div class="dish"><div><h3>Dahi Ke Kebab</h3><p>Soft hung-curd patties with cardamom and coriander, crisp outside, melting inside.</p></div><div class="price">Rs 520</div></div>
+      <div class="dish"><div><h3>Chicken Corn Soup</h3><p>Silky broth with shredded chicken, sweet corn and a whisper of white pepper.</p></div><div class="price">Rs 380</div></div>
+      <div class="dish"><div><h3>Zaiqa Special Chaat</h3><p>Crisp papdi, chickpeas, whipped yoghurt, tamarind and pomegranate.</p></div><div class="price">Rs 420</div></div>
+      <div class="dish"><div><h3>Fish Finger Platter</h3><p>Crumbed river fish with tartar sauce and lemon wedges.</p></div><div class="price">Rs 780</div></div>
+      <div class="dish"><div><h3>Loaded Fries</h3><p>Cheese sauce, chicken chunks, jalapeños and our house spice dust.</p></div><div class="price">Rs 550</div></div>
+    </div>
+
+    <div class="menu-grid menu-panel" id="panel-bbq">
+      <div class="dish"><div><h3>Chicken Tikka (Leg)<span class="tag">Chef's Pick</span></h3><p>Overnight-marinated, charcoal-grilled, brushed with desi ghee.</p></div><div class="price">Rs 480</div></div>
+      <div class="dish"><div><h3>Seekh Kebab (4 pc)</h3><p>Hand-minced beef with ginger, green chilli and garam masala.</p></div><div class="price">Rs 720</div></div>
+      <div class="dish"><div><h3>Malai Boti</h3><p>Cream and cheese-marinated chicken cubes, gentle and smoky.</p></div><div class="price">Rs 850</div></div>
+      <div class="dish"><div><h3>Reshmi Kebab</h3><p>Silken chicken kebabs with cashew paste and a hint of nutmeg.</p></div><div class="price">Rs 820</div></div>
+      <div class="dish"><div><h3>Mutton Chops<span class="tag spicy">Spicy</span></h3><p>Charred lamb chops with crushed black pepper and lemon.</p></div><div class="price">Rs 1,450</div></div>
+      <div class="dish"><div><h3>Zaiqa BBQ Platter</h3><p>Tikka, seekh kebab, malai boti and wings — made for sharing.</p></div><div class="price">Rs 2,499</div></div>
+    </div>
+
+    <div class="menu-grid menu-panel" id="panel-biryani">
+      <div class="dish"><div><h3>Chicken Dum Biryani<span class="tag">Popular</span></h3><p>Layered basmati, saffron milk and fried onions, sealed and slow-steamed.</p></div><div class="price">Rs 550</div></div>
+      <div class="dish"><div><h3>Mutton Biryani</h3><p>Tender mutton pieces folded through fragrant aged basmati.</p></div><div class="price">Rs 850</div></div>
+      <div class="dish"><div><h3>Chicken Pulao</h3><p>Mild, aromatic yakhni rice with whole spices and tender chicken.</p></div><div class="price">Rs 480</div></div>
+      <div class="dish"><div><h3>Vegetable Biryani</h3><p>Seasonal vegetables, mint and whole spices under saffron rice.</p></div><div class="price">Rs 420</div></div>
+      <div class="dish"><div><h3>Chicken Fried Rice</h3><p>Wok-tossed rice with egg ribbons, spring onion and soy glaze.</p></div><div class="price">Rs 520</div></div>
+      <div class="dish"><div><h3>Family Biryani Deg</h3><p>A generous deg of chicken biryani with raita and salad, serves 6–8.</p></div><div class="price">Rs 3,200</div></div>
+    </div>
+
+    <div class="menu-grid menu-panel" id="panel-breads">
+      <div class="dish"><div><h3>Plain Naan</h3><p>Pillow-soft tandoor naan, brushed lightly with butter.</p></div><div class="price">Rs 80</div></div>
+      <div class="dish"><div><h3>Garlic Naan<span class="tag">Popular</span></h3><p>Topped with garlic, coriander and a golden butter finish.</p></div><div class="price">Rs 150</div></div>
+      <div class="dish"><div><h3>Roghni Naan</h3><p>Rich, sesame-sprinkled naan baked until blistered and crisp at the edges.</p></div><div class="price">Rs 140</div></div>
+      <div class="dish"><div><h3>Cheese Naan</h3><p>Molten mozzarella folded inside, finished with nigella seeds.</p></div><div class="price">Rs 320</div></div>
+      <div class="dish"><div><h3>Chicken Cheese Naan</h3><p>Spiced chicken and cheese sealed in a crisp tandoor crust.</p></div><div class="price">Rs 450</div></div>
+      <div class="dish"><div><h3>Whole Wheat Roti</h3><p>Stone-ground atta roti, puffed fresh for every order.</p></div><div class="price">Rs 50</div></div>
+    </div>
+
+    <div class="menu-grid menu-panel" id="panel-desserts">
+      <div class="dish"><div><h3>Gulab Jamun (4 pc)</h3><p>Warm khoya dumplings in rose-cardamom syrup.</p></div><div class="price">Rs 320</div></div>
+      <div class="dish"><div><h3>Kheer</h3><p>Slow-reduced rice pudding with pistachio and silver leaf.</p></div><div class="price">Rs 300</div></div>
+      <div class="dish"><div><h3>Kulfa Falooda<span class="tag">Chef's Pick</span></h3><p>Dense kulfa over vermicelli, basil seeds and rose syrup.</p></div><div class="price">Rs 480</div></div>
+      <div class="dish"><div><h3>Mint Margarita</h3><p>Fresh mint, lemon and soda over crushed ice.</p></div><div class="price">Rs 280</div></div>
+      <div class="dish"><div><h3>Sweet Lassi</h3><p>Thick churned yoghurt with a malai cap, served in a clay glass.</p></div><div class="price">Rs 250</div></div>
+      <div class="dish"><div><h3>Kashmiri Pink Tea</h3><p>Rosy, nutty and warming — crushed almonds and pistachio on top.</p></div><div class="price">Rs 220</div></div>
+    </div>
+
+    <p class="menu-note">Planning a family gathering or office lunch? Call us for set menus and hall booking.</p>
+  </div>
+</section>
+
+<section class="section" id="specials">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Chef's Specials</p>
+      <h2>The Dishes Our Guests Drive Back For</h2>
+      <p>Three signatures from our head chef's own notebook, refined over fourteen years.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="specials">
+      <article class="special reveal">
+        <div class="special-art a"><span class="badge">Signature</span></div>
+        <div class="special-body">
+          <h3>Zaiqa Royal BBQ Platter</h3>
+          <p>A grand sharing board of tikka, seekh kebab, malai boti, wings and mutton chops over saffron rice, with three chutneys.</p>
+          <div class="special-foot"><span class="price"><s>Rs 3,200</s>Rs 2,499</span><a href="#reserve">Reserve →</a></div>
+        </div>
+      </article>
+      <article class="special reveal">
+        <div class="special-art b"><span class="badge">Most Loved</span></div>
+        <div class="special-body">
+          <h3>Dum Biryani, Family Style</h3>
+          <p>Our famed chicken dum biryani served in a sealed handi at your table, opened in front of you so the aroma arrives first.</p>
+          <div class="special-foot"><span class="price">Rs 1,650</span><a href="#reserve">Reserve →</a></div>
+        </div>
+      </article>
+      <article class="special reveal">
+        <div class="special-art c"><span class="badge">Weekend Only</span></div>
+        <div class="special-body">
+          <h3>Mutton Kunna</h3>
+          <p>Slow-braised mutton in a clay kunna with ginger and green chillies, served bubbling with fresh rogni naan.</p>
+          <div class="special-foot"><span class="price">Rs 1,850</span><a href="#reserve">Reserve →</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section gallery-sec" id="gallery">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Gallery</p>
+      <h2>From Our Kitchen, With Love</h2>
+      <p>A glimpse of the colours, smoke and steam that fill Zaiqa every evening.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="gallery">
+      <div class="tile reveal"><div class="art g1"></div><div class="cap"><span>BBQ &amp; Grill</span><h3>Charcoal Chicken Tikka</h3></div></div>
+      <div class="tile reveal"><div class="art g2"></div><div class="cap"><span>Our Hall</span><h3>Family Dining at Zaiqa</h3></div></div>
+      <div class="tile reveal"><div class="art g3"></div><div class="cap"><span>Biryani &amp; Rice</span><h3>Chicken Dum Biryani</h3></div></div>
+      <div class="tile reveal"><div class="art g4"></div><div class="cap"><span>Evenings</span><h3>Dinner Under Warm Lights</h3></div></div>
+      <div class="tile reveal"><div class="art g5"></div><div class="cap"><span>Karahi</span><h3>Desi Ghee Chicken Karahi</h3></div></div>
+      <div class="tile reveal"><div class="art g6"></div><div class="cap"><span>Fresh Daily</span><h3>Herbs, Chillies &amp; Lemon</h3></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="reviews">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Guest Reviews</p>
+      <h2>Kind Words From Our Tables</h2>
+      <p>Real evenings, real families, real appetites — here is what our guests say.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="reviews">
+      <article class="review reveal">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <p>"We stopped in on our way back from Neelum Valley and ended up staying for two hours. The malai boti melts, the naan arrives puffed and hot, and the staff treated our kids like their own. Best meal of our whole trip."</p>
+        <div class="reviewer"><div class="avatar">AK</div><div><b>Ayesha Khan</b><span>Islamabad · Family dinner</span></div></div>
+      </article>
+      <article class="review reveal">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <p>"I have eaten biryani all over Pakistan and Zaiqa's dum biryani stands with the finest. You can smell the saffron before the handi even opens. Book ahead on weekends — the hall fills fast, and now I know why."</p>
+        <div class="reviewer"><div class="avatar">BM</div><div><b>Bilal Mehmood</b><span>Muzaffarabad · Regular guest</span></div></div>
+      </article>
+      <article class="review reveal">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <p>"Booked the family hall for my father's 70th birthday. They set the tables beautifully, the BBQ platter kept coming hot off the coals, and the kulfa falooda finished the night perfectly. Warm people, honest prices."</p>
+        <div class="reviewer"><div class="avatar">SR</div><div><b>Sana Rashid</b><span>Rawalakot · Birthday gathering</span></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section reserve-sec" id="reserve">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Reservations</p>
+      <h2>Reserve Your Table</h2>
+      <p>Tell us when you are coming and we will keep the coals warm. We confirm every booking by phone.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="reserve-grid">
+      <div class="form-card reveal">
+        <h3>Book a Table</h3>
+        <p>Fields marked with <span style="color:var(--amber2)">*</span> are required.</p>
+        <form id="bookForm" novalidate>
+          <div class="form-row">
+            <div class="field" id="f-name">
+              <label for="name">Your Name <i>*</i></label>
+              <input type="text" id="name" name="name" autocomplete="name" aria-describedby="e-name">
+              <p class="err" id="e-name">Please enter your name.</p>
+            </div>
+            <div class="field" id="f-phone">
+              <label for="phone">Phone Number <i>*</i></label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" aria-describedby="e-phone">
+              <p class="err" id="e-phone">Please enter a valid phone number (at least 10 digits).</p>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field" id="f-date">
+              <label for="date">Date <i>*</i></label>
+              <input type="date" id="date" name="date" aria-describedby="e-date">
+              <p class="err" id="e-date">Please choose today or a coming date.</p>
+            </div>
+            <div class="field" id="f-time">
+              <label for="time">Time <i>*</i></label>
+              <select id="time" name="time" aria-describedby="e-time">
+                <option value="">Select a time</option>
+                <option>12:30 PM</option><option>1:00 PM</option><option>1:30 PM</option>
+                <option>2:00 PM</option><option>3:00 PM</option><option>5:00 PM</option>
+                <option>6:00 PM</option><option>7:00 PM</option><option>7:30 PM</option>
+                <option>8:00 PM</option><option>8:30 PM</option><option>9:00 PM</option>
+                <option>9:30 PM</option><option>10:00 PM</option>
+              </select>
+              <p class="err" id="e-time">Please select a time.</p>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field" id="f-guests">
+              <label for="guests">Guests <i>*</i></label>
+              <select id="guests" name="guests" aria-describedby="e-guests">
+                <option value="">How many guests?</option>
+                <option value="1">1 guest</option><option value="2">2 guests</option>
+                <option value="3">3 guests</option><option value="4">4 guests</option>
+                <option value="5">5 guests</option><option value="6">6 guests</option>
+                <option value="8">8 guests</option><option value="10">10 guests</option>
+                <option value="12">12+ guests (hall)</option>
+              </select>
+              <p class="err" id="e-guests">Please tell us how many guests are coming.</p>
+            </div>
+            <div class="field">
+              <label for="occasion">Occasion <span style="color:var(--muted);font-weight:400">(optional)</span></label>
+              <select id="occasion" name="occasion">
+                <option value="">Just a meal</option>
+                <option>Birthday</option><option>Anniversary</option>
+                <option>Family gathering</option><option>Business lunch</option>
+                <option>Wedding party</option><option>Other celebration</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-amber">Confirm Reservation</button>
+        </form>
+        <div class="confirm" id="confirmBox" role="status" aria-live="polite">
+          <h4>Table Reserved — Shukriya!</h4>
+          <p id="confirmText"></p>
+          <p>Booking reference: <span class="ref" id="confirmRef"></span></p>
+          <p>We will call you shortly to confirm. Please arrive within 15 minutes of your booked time.</p>
+        </div>
+      </div>
+
+      <div id="contact">
+        <div class="info-card reveal">
+          <h3>Opening Hours</h3>
+          <ul class="hours" id="hoursList">
+            <li data-day="1"><span>Monday</span><b>12:00 PM – 11:00 PM</b></li>
+            <li data-day="2"><span>Tuesday</span><b>12:00 PM – 11:00 PM</b></li>
+            <li data-day="3"><span>Wednesday</span><b>12:00 PM – 11:00 PM</b></li>
+            <li data-day="4"><span>Thursday</span><b>12:00 PM – 11:00 PM</b></li>
+            <li data-day="5"><span>Friday</span><b>2:00 PM – 11:30 PM</b></li>
+            <li data-day="6"><span>Saturday</span><b>12:00 PM – 11:30 PM</b></li>
+            <li data-day="0"><span>Sunday</span><b>12:00 PM – 11:00 PM</b></li>
+          </ul>
+        </div>
+        <div class="info-card reveal">
+          <h3>Find Us</h3>
+          <ul class="contact-list">
+            <li><span class="ic">⌖</span><div><b>Address</b>Main Neelum Road, near Domel Bridge,<br>Muzaffarabad, Azad Kashmir</div></li>
+            <li><span class="ic">☎</span><div><b>Phone</b><a href="tel:+925822442211">+92 5822 442211</a><br><a href="tel:+923335551234">+92 333 5551234</a> (WhatsApp)</div></li>
+            <li><span class="ic">✉</span><div><b>Email</b><a href="mailto:hello@zaiqarestaurant.pk">hello@zaiqarestaurant.pk</a></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#home">Zaiqa<span>.</span><small>Restaurant · Muzaffarabad</small></a>
+        <p>Family-run since 2011 — charcoal BBQ, dum biryani and fresh tandoor breads in the heart of Muzaffarabad.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Good to Know</h4>
+        <ul>
+          <li><a href="#reserve">Reserve a Table</a></li>
+          <li><a href="#specials">Chef's Specials</a></li>
+          <li><a href="#contact">Opening Hours</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit Us</h4>
+        <ul>
+          <li>Main Neelum Road, near Domel Bridge, Muzaffarabad</li>
+          <li><a href="tel:+925822442211">+92 5822 442211</a></li>
+          <li><a href="mailto:hello@zaiqarestaurant.pk">hello@zaiqarestaurant.pk</a></li>
+          <li>Open daily from 12:00 PM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bar">
+      <span>© <span id="year"></span> Zaiqa Restaurant, Muzaffarabad. All rights reserved.</span>
+      <span>Website by <a href="https://umersajid.infinityfreeapp.com/" target="_blank" rel="noopener">Umer Sajid</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Mobile navigation
+var burger = document.getElementById('burger');
+var navLinks = document.getElementById('navLinks');
+burger.addEventListener('click', function () {
+  var open = navLinks.classList.toggle('open');
+  burger.classList.toggle('open', open);
+  burger.setAttribute('aria-expanded', open);
+});
+navLinks.addEventListener('click', function (e) {
+  if (e.target.tagName === 'A') {
+    navLinks.classList.remove('open');
+    burger.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+  }
+});
+
+// Menu category tabs
+var tabs = document.querySelectorAll('.tab');
+tabs.forEach(function (tab) {
+  tab.addEventListener('click', function () {
+    tabs.forEach(function (t) { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+    tab.classList.add('active');
+    tab.setAttribute('aria-selected', 'true');
+    document.querySelectorAll('.menu-panel').forEach(function (p) { p.classList.remove('active'); });
+    document.getElementById('panel-' + tab.dataset.tab).classList.add('active');
+  });
+});
+
+// Scroll reveal
+var io = new IntersectionObserver(function (entries) {
+  entries.forEach(function (en) {
+    if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+
+// Animated counters
+var cio = new IntersectionObserver(function (entries) {
+  entries.forEach(function (en) {
+    if (!en.isIntersecting) return;
+    var el = en.target, goal = +el.dataset.to, start = null;
+    cio.unobserve(el);
+    function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / 1400, 1);
+      el.textContent = Math.round(goal * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.count').forEach(function (el) { cio.observe(el); });
+
+// Highlight today's opening hours
+var today = new Date().getDay();
+document.querySelectorAll('#hoursList li').forEach(function (li) {
+  if (+li.dataset.day === today) {
+    li.classList.add('today');
+    li.querySelector('span').textContent += ' · Today';
+  }
+});
+
+// Reservation form
+var form = document.getElementById('bookForm');
+var dateInput = document.getElementById('date');
+var now = new Date();
+var isoToday = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+dateInput.min = isoToday;
+
+function setValid(id, ok) {
+  document.getElementById('f-' + id).classList.toggle('invalid', !ok);
+  return ok;
+}
+['name', 'phone', 'date', 'time', 'guests'].forEach(function (id) {
+  document.getElementById(id).addEventListener('input', function () {
+    document.getElementById('f-' + id).classList.remove('invalid');
+  });
+});
+
+form.addEventListener('submit', function (e) {
+  e.preventDefault();
+  var name = document.getElementById('name').value.trim();
+  var phone = document.getElementById('phone').value.trim();
+  var date = dateInput.value;
+  var time = document.getElementById('time').value;
+  var guests = document.getElementById('guests').value;
+  var occasion = document.getElementById('occasion').value;
+
+  var ok = true;
+  ok = setValid('name', name.length >= 2) && ok;
+  ok = setValid('phone', phone.replace(/\D/g, '').length >= 10) && ok;
+  ok = setValid('date', !!date && date >= isoToday) && ok;
+  ok = setValid('time', !!time) && ok;
+  ok = setValid('guests', !!guests) && ok;
+  if (!ok) {
+    var firstBad = document.querySelector('.field.invalid input, .field.invalid select');
+    if (firstBad) firstBad.focus();
+    return;
+  }
+
+  var dObj = new Date(date + 'T12:00:00');
+  var dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
+    'August', 'September', 'October', 'November', 'December'];
+  var prettyDate = dayNames[dObj.getDay()] + ', ' + dObj.getDate() + ' ' +
+    monthNames[dObj.getMonth()] + ' ' + dObj.getFullYear();
+  var ref = 'ZQ-' + Math.random().toString(36).slice(2, 7).toUpperCase();
+  var summary = name + ', your table for ' + guests + (guests === '1' ? ' guest' : ' guests') +
+    ' is reserved for ' + prettyDate + ' at ' + time +
+    (occasion ? ' (' + occasion.toLowerCase() + ')' : '') +
+    '. We will confirm on ' + phone + '.';
+  document.getElementById('confirmText').textContent = summary;
+  document.getElementById('confirmRef').textContent = ref;
+  var box = document.getElementById('confirmBox');
+  box.classList.add('show');
+  box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  form.reset();
+});
+
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
